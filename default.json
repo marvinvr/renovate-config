@@ -32,7 +32,7 @@
   "osvVulnerabilityAlerts": true,
   "packageRules": [
     {
-      "description": "One weekly PR per repo for all non-major updates. Automerge is off while the backlog is merged by hand (T-0029); set it back to true afterwards.",
+      "description": "One weekly PR per repo for all non-major updates. Automerges once every check is green; ombi-mobile has no build check, its branch protection keeps that PR manual.",
       "matchUpdateTypes": [
         "minor",
         "patch",
@@ -41,7 +41,7 @@
         "pinDigest"
       ],
       "groupName": "weekly non-major updates",
-      "automerge": false
+      "automerge": true
     },
     {
       "description": "First pin of a floating reference (tag or branch) to a digest: only freezes what already runs, so no cooldown (Renovate docs, minimum-release-age, pinDigest). Own PR, and never held back by the open PR limit: without a release timestamp it kept the whole weekly group on renovate/stability-days.",
