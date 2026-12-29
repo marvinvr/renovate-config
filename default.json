@@ -24,7 +24,6 @@
   "vulnerabilityAlerts": {
     "enabled": true,
     "minimumReleaseAge": "7 days",
-    "prCreation": "not-pending",
     "labels": [
       "security"
     ]
@@ -32,7 +31,7 @@
   "osvVulnerabilityAlerts": true,
   "packageRules": [
     {
-      "description": "One weekly PR per repo for all non-major updates. Automerges once every check is green; ombi-mobile has no build check, its branch protection keeps that PR manual.",
+      "description": "One weekly PR per repo for all non-major updates. Automerges once every check is green; ombi-mobile has no build check, its branch protection keeps that PR manual. Never held back by the open PR limit: ten open major PRs had put it on 'Rate-Limited' (portfolio-v2, report-gpt).",
       "matchUpdateTypes": [
         "minor",
         "patch",
@@ -41,7 +40,9 @@
         "pinDigest"
       ],
       "groupName": "weekly non-major updates",
-      "automerge": true
+      "automerge": true,
+      "prConcurrentLimit": 0,
+      "branchConcurrentLimit": 0
     },
     {
       "description": "First pin of a floating reference (tag or branch) to a digest: only freezes what already runs, so no cooldown (Renovate docs, minimum-release-age, pinDigest). Own PR, and never held back by the open PR limit: without a release timestamp it kept the whole weekly group on renovate/stability-days.",
@@ -59,6 +60,19 @@
         "digest"
       ],
       "groupName": "digest updates"
+    },
+    {
+      "description": "0.x minors that can change APIs and still pass a build check (drizzle: runtime queries, katex: rendering): own PR, Aegis reviews and merges.",
+      "matchPackageNames": [
+        "drizzle-orm",
+        "katex"
+      ],
+      "matchUpdateTypes": [
+        "minor"
+      ],
+      "matchCurrentVersion": "<1.0.0",
+      "groupName": "reviewed 0.x updates",
+      "automerge": false
     },
     {
       "description": "Marvin's own reusable workflows are referenced by branch (main) and never have a release timestamp.",
@@ -96,5 +110,16 @@
       "dependencyDashboardApproval": true,
       "automerge": false
     }
-  ]
+  ],
+  "bun": {
+    "lockFileMaintenance": {
+      "enabled": true,
+      "schedule": [
+        "* * * * 0,1"
+      ],
+      "automerge": false,
+      "prConcurrentLimit": 0,
+      "branchConcurrentLimit": 0
+    }
+  }
 }
